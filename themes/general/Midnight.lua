@@ -1,20 +1,7 @@
---[[
-	GenHook theme: Midnight
-	Deep blue to violet accents, very dark navy backgrounds, a starfield that twinkles slowly
-	behind your toggles, a few brighter sparkling stars, a shooting star every so often and a
-	soft violet glow along the bottom. Loaded by the library when someone picks "Midnight".
-	Its images (sparkle.png, haze.png) go in icons/themes/general/midnight/ in the Assets repo.
+--==================================================
+-- Midnight Theme
+--==================================================
 
-	A theme file returns:
-	  Colors  = { Accent = Color3, ... }  -- any of: Accent, Accent2, Background, Sidebar, Card,
-	                                         Field, Text, SubText, Online, Warning, Danger
-	  Effects = function(fx) ... end      -- optional decorations; fx gives you:
-	      fx.Main, fx.Panel, fx.Width, fx.Height, fx.Sidebar, fx.Header, fx.Mobile, fx.Theme
-	      fx.Create(class, props, children)  -- like Instance.new; removed with the theme
-	      fx.Track(thing)                    -- a connection, tween, instance or function,
-	                                            cleaned up when the theme changes or the menu closes
-	      fx.Image(imageLabel, "name")       -- loads name.png from icons/themes/<Folder>/<theme>/
-]]
 
 local TweenService = game:GetService("TweenService")
 local rgb = Color3.fromRGB
@@ -22,7 +9,7 @@ local rgb = Color3.fromRGB
 local STAR_COLORS = { rgb(235, 240, 255), rgb(200, 215, 255), rgb(225, 210, 255) }
 
 local function loop(fx, obj, time, goal, delay)
-	-- Roblox runs these tweens itself, so a sky full of them costs almost nothing
+	-- Roblox runs these tweens itself
 	local tw = TweenService:Create(obj, TweenInfo.new(
 		time, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true, delay or 0
 	), goal)
@@ -31,7 +18,7 @@ local function loop(fx, obj, time, goal, delay)
 	return tw
 end
 
--- a soft violet glow rising from the bottom of the page, behind the content
+-- a violet glow rising from the bottom of the page
 local function glow(fx)
 	fx.Create("Frame", {
 		Name = "Glow",
@@ -51,7 +38,7 @@ local function glow(fx)
 	})
 end
 
--- the sky: everything sits behind the page content and is clipped to the page
+-- the sky
 local function sky(fx)
 	local layer = fx.Create("Frame", {
 		Name = "Sky",
@@ -62,7 +49,7 @@ local function sky(fx)
 		Parent = fx.Panel,
 	})
 
-	-- a very faint glow in the top-right corner
+	-- a glow in the top-right corner
 	local haze = fx.Create("ImageLabel", {
 		AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.new(1, -60, 0, 40),
@@ -112,7 +99,7 @@ local function sky(fx)
 		}, math.random() * 2)
 	end
 
-	-- every so often a shooting star streaks down and to the left, then fades
+	-- a shooting star streaks down and to the left, then fades
 	local alive = true
 	fx.Track(function() alive = false end)
 	task.spawn(function()
@@ -159,9 +146,9 @@ end
 local theme = {
 	Name = "Midnight",
 	Colors = {
-		Accent = rgb(90, 120, 255),   -- deep blue
-		Accent2 = rgb(170, 110, 255), -- violet
-		Background = rgb(11, 12, 23), -- very dark navy
+		Accent = rgb(90, 120, 255),
+		Accent2 = rgb(170, 110, 255),
+		Background = rgb(11, 12, 23),
 		Sidebar = rgb(16, 16, 29),
 		Card = rgb(19, 20, 35),
 		Field = rgb(24, 25, 46),
@@ -172,7 +159,7 @@ local theme = {
 	end,
 }
 
--- register it too, for loaders (like FlowAuth) that don't pass the return value back
+-- register it too, for loaders
 local env = (getgenv and getgenv()) or _G
 env.GenHookThemes = env.GenHookThemes or {}
 env.GenHookThemes[theme.Name] = theme
