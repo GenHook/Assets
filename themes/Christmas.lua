@@ -1,17 +1,6 @@
---[[
-	GenHook theme: Christmas
-	Red and green accents, a string of twinkling lights along the top of the menu and soft
-	falling snow. Loaded by the library when someone picks "Christmas" in Themes.
-
-	A theme file returns:
-	  Colors  = { Accent = Color3, ... }  -- any of: Accent, Accent2, Background, Sidebar, Card,
-	                                         Field, Text, SubText, Online, Warning, Danger
-	  Effects = function(fx) ... end      -- optional decorations; fx gives you:
-	      fx.Main, fx.Width, fx.Height, fx.Sidebar, fx.Header, fx.Mobile, fx.Theme
-	      fx.Create(class, props, children)  -- like Instance.new; removed with the theme
-	      fx.Track(thing)                    -- a connection, tween, instance or function,
-	                                            cleaned up when the theme changes or the menu closes
-]]
+--==================================================
+-- Christmas Theme
+--==================================================
 
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
@@ -148,9 +137,9 @@ end
 local theme = {
 	Name = "Christmas",
 	Colors = {
-		Accent = rgb(232, 64, 82),     -- red
-		Accent2 = rgb(64, 200, 122),   -- green
-		Background = rgb(19, 17, 24),  -- a touch warmer than default
+		Accent = rgb(232, 64, 82),
+		Accent2 = rgb(64, 200, 122),
+		Background = rgb(19, 17, 24),
 		Sidebar = rgb(25, 21, 30),
 		Card = rgb(31, 26, 36),
 	},
@@ -160,7 +149,7 @@ local theme = {
 	end,
 }
 
--- register it too, for loaders (like FlowAuth) that don't pass the return value back
+-- register it too, for loaders
 local env = (getgenv and getgenv()) or _G
 env.GenHookThemes = env.GenHookThemes or {}
 env.GenHookThemes[theme.Name] = theme
